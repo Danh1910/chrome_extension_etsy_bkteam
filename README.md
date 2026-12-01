@@ -14,3 +14,12 @@ Sync order to app Merchbrigde and add tracking for orders
   - **B5:** Click vào **Sync Orders** để kéo về MB(https://prnt.sc/3GQxD-YOCRXL). \
   - **B6:** Sau khi sync orders xong, orders sẽ nằm ở mục **Mapping Orders**. Trường hợp nếu order không phải là personalized và đã từng được mapping thì app sẽ tự động mapping rồi sau đó nằm ở mục **Orders**. \
   
+
+### 3. Tìm request của trang Etsy bằng file HAR (cho người sửa code)
+Addon đọc dữ liệu từ request trang Etsy gọi khi load (vì thế B3 phải mở Inspect rồi load lại). Làm chức năng mới
+hoặc sửa lỗi khi Etsy đổi giao diện / API (báo **Orders not found** sai, thiếu đơn, thiếu trường): nhờ người dùng
+xuất **file HAR** — mở F12 **trước**, Network → tick Preserve log + Disable cache → F5, làm đủ thao tác cần đọc →
+nút ⬇ **Export HAR (sanitized)** — rồi đọc file để tìm đúng request, tham số và giá trị thật, thay cho đoán.
+
+Hướng dẫn đầy đủ + bẫy đã gặp: `md/HAR_CAPTURE.md` trong repo `bkteam-pod`. HAR còn tên / địa chỉ người mua:
+không commit, mẫu đưa vào test phải che người mua.
